@@ -1,0 +1,30 @@
+/* odds-panel : cote du pot, équité nécessaire, équité contre la main adverse connue */
+#odds { background: var(--plate); border: 2px solid #20232b; border-radius: 12px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px; font-variant-numeric: tabular-nums; align-self: start; }
+#odds h2 { margin: 0; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#odds .od-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: .88rem; }
+#odds .od-row span:first-child { color: var(--muted); }
+#odds .od-row b { font-weight: 500; text-align: right; }
+#odds .od-big { font-size: 1.5rem; font-weight: 700; color: var(--stack); line-height: 1.1; }
+#odds .od-sep { border: 0; border-top: 1px solid #20232b; margin: 2px 0; width: 100%; }
+#odds .od-bar { position: relative; height: 22px; border-radius: 6px; background: #1a1c22; overflow: hidden; }
+#odds .od-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--win); transition: width .5s ease; }
+#odds .od-bar.lose i { background: var(--lose); }
+#odds .od-bar em { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; }
+#odds .od-bar .t { position: relative; display: block; text-align: center; font-size: .76rem; font-weight: 700; line-height: 22px; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+#odds .od-tag { align-self: flex-start; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+#odds .od-tag.ok { background: rgba(34,179,94,.18); color: #5fdc92; }
+#odds .od-tag.ko { background: rgba(216,50,47,.2); color: #ff8b88; }
+#odds .od-toggle { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); cursor: pointer; }
+#odds .od-toggle input { width: 16px; height: 16px; accent-color: var(--stack); }
+#odds .od-note { font-size: .72rem; color: var(--muted); line-height: 1.35; margin: 0; }
+#odds .od-outs { display: flex; flex-wrap: wrap; gap: 3px; }
+#odds .od-outs span { font-size: .74rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: #1a1c22; }
+#odds .od-outs .r { color: #ff7b78; } #odds .od-outs .b { color: #7aa7ff; } #odds .od-outs .g { color: #6fdc8f; } #odds .od-outs .k { color: #e6e6e6; }
+@media (min-width: 1180px) {
+  .wrap { max-width: 1180px; display: grid; grid-template-columns: minmax(0, 820px) 320px; column-gap: 20px; row-gap: 14px; align-items: start; }
+  .wrap > header { grid-column: 1 / -1; }
+  .wrap > .table, .wrap > .tl-wrap, .wrap > .ctrl { grid-column: 1; }
+  .wrap > #odds { grid-column: 2; grid-row: 2 / span 3; margin-top: 60px; }
+}
+
+#odds:empty{display:none}
